@@ -1,0 +1,52 @@
+\documentclass[tikz,border=18pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Tahoma}
+\setmonofont{Consolas}
+\usetikzlibrary{backgrounds,arrows.meta}
+
+\definecolor{bg}{HTML}{F3F7FF}
+\definecolor{lab}{HTML}{1D4ED8}
+\definecolor{codefg}{HTML}{111827}
+\definecolor{titlec}{HTML}{0F172A}
+
+\tikzset{
+  lbl/.style={draw=lab, line width=1pt, rounded corners=3pt, text=lab, fill=white,
+              font=\fontsize{11}{14}\selectfont, inner sep=4pt, align=center},
+  arr/.style={-{Stealth[length=8pt,width=6pt]}, draw=lab, line width=1.3pt},
+  code15/.style={anchor=west, inner sep=0pt, text=codefg,
+                 font=\ttfamily\fontsize{15}{18}\selectfont}
+}
+\newcommand{\cd}[1]{\texttt{#1}}
+
+\begin{document}
+\begin{tikzpicture}[show background rectangle, background rectangle/.style={fill=bg}]
+  \def\x{4.2}
+  \def\w{0.2907}
+
+  \node[text=titlec, font=\fontsize{28}{32}\selectfont\bfseries] at (8.15, 8.6)
+    {General Form of a Function in C};
+
+  % code
+  \node[code15] at (\x, 5.4) {\cd{return\_type  function\_name ( parameters )}};
+  \node[code15] at (\x, 4.5) {\cd{\{}};
+  \node[code15] at (\x+1.05, 3.6) {\cd{statements;}};
+  \node[code15] at (\x+1.05, 2.7) {\cd{return value;}};
+  \node[code15] at (\x, 1.8) {\cd{\}}};
+
+  % top labels
+  \node[lbl] (ltype) at (5.65, 7.3) {Return Type};
+  \node[lbl] (lname) at (9.72, 7.3) {Function Name};
+  \node[lbl] (lparam) at (13.79, 7.3) {Parameters};
+  \draw[arr] (ltype.south) -- (5.65, 5.8);
+  \draw[arr] (lname.south) -- (9.72, 5.8);
+  \draw[arr] (lparam.south) -- (13.79, 5.8);
+
+  % left labels
+  \node[lbl, anchor=east] (lbody) at (3.55, 4.5) {Function Body};
+  \draw[arr] (lbody.east) -- (\x-0.15, 4.5);
+  \node[lbl, anchor=east] (lst) at (3.55, 3.6) {Statements};
+  \draw[arr] (lst.east) -- (\x+1.05-0.15, 3.6);
+  \node[lbl, anchor=east] (lret) at (3.55, 2.7) {Return Statement};
+  \draw[arr] (lret.east) -- (\x+1.05-0.15, 2.7);
+\end{tikzpicture}
+\end{document}

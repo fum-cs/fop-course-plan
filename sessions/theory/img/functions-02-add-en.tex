@@ -1,0 +1,66 @@
+\documentclass[tikz,border=18pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Tahoma}
+\setmonofont{Consolas}
+\usetikzlibrary{backgrounds,arrows.meta,decorations.pathreplacing}
+
+\definecolor{bg}{HTML}{F3F7FF}
+\definecolor{lab}{HTML}{1D4ED8}
+\definecolor{codefg}{HTML}{111827}
+\definecolor{titlec}{HTML}{0F172A}
+\definecolor{greenc}{HTML}{15803D}
+
+\tikzset{
+  lbl/.style={draw=lab, line width=1pt, rounded corners=3pt, text=lab, fill=white,
+              font=\fontsize{11}{14}\selectfont, inner sep=4pt, align=center},
+  arr/.style={-{Stealth[length=8pt,width=6pt]}, draw=lab, line width=1.3pt},
+  code18/.style={anchor=west, inner sep=0pt, text=codefg,
+                 font=\ttfamily\fontsize{18}{22}\selectfont}
+}
+\newcommand{\cd}[1]{\texttt{#1}}
+
+\begin{document}
+\begin{tikzpicture}[show background rectangle, background rectangle/.style={fill=bg}]
+  \def\x{3.2}
+  \def\w{0.349}
+
+  \node[text=titlec, font=\fontsize{28}{32}\selectfont\bfseries] at (6.9, 8.9)
+    {The add Function in C};
+
+  % code
+  \node[code18] at (\x, 6.0)  {\cd{int add(int a, int b)}};
+  \node[code18] at (\x, 5.05) {\cd{\{}};
+  \node[code18] at (\x+1.25, 4.1)  {\cd{int sum = a + b;}};
+  \node[code18] at (\x+1.25, 3.15) {\cd{return sum;}};
+  \node[code18] at (\x, 2.2)  {\cd{\}}};
+
+  % top labels
+  \node[lbl] (lname) at (4.95, 7.55) {Function Name};
+  \node[lbl] (lparam) at (7.95, 7.55) {Parameters};
+  \draw[arr] (lname.south) -- (4.95, 6.35);
+  \draw[arr] (lparam.south) -- (7.95, 6.35);
+
+  % left labels
+  \node[lbl, anchor=east] (ltype) at (2.45, 6.0) {Return Type};
+  \draw[arr] (ltype.east) -- (3.05, 6.0);
+  \node[lbl, anchor=east] (llogic) at (2.45, 4.1) {Operation Logic};
+  \draw[arr] (llogic.east) -- (\x+1.25-0.15, 4.1);
+  \node[lbl, anchor=east] (lret) at (2.45, 3.15) {Return Statement};
+  \draw[arr] (lret.east) -- (\x+1.25-0.15, 3.15);
+
+  % right braces
+  \draw[decorate, decoration={brace, amplitude=6pt, mirror}, line width=1.2pt, draw=lab]
+    (11.05, 4.82) -- (11.05, 6.32);
+  \node[anchor=west, text=lab, font=\fontsize{12}{15}\selectfont\bfseries] at (11.45, 5.57)
+    {Header};
+  \draw[decorate, decoration={brace, amplitude=6pt, mirror}, line width=1.2pt, draw=greenc]
+    (11.05, 1.9) -- (11.05, 4.78);
+  \node[anchor=west, text=greenc, font=\fontsize{12}{15}\selectfont\bfseries] at (11.45, 3.34)
+    {Body};
+
+  % bottom note: prototype
+  \node[anchor=center, text=codefg, font=\fontsize{12}{16}\selectfont] at (6.9, 0.75)
+    {\textbf{Prototype (declaration):} \texttt{int add(int a, int b);}
+     \quad signature only, ends with \texttt{;}, no body.};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,80 @@
+\documentclass[tikz,border=18pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Tahoma}
+\setmonofont{Consolas}
+\usetikzlibrary{backgrounds,arrows.meta}
+
+\definecolor{bg}{HTML}{F3F7FF}
+\definecolor{codefg}{HTML}{111827}
+\definecolor{titlec}{HTML}{0F172A}
+\definecolor{bluec}{HTML}{1D4ED8}
+\definecolor{orangec}{HTML}{C2410C}
+\definecolor{greenc}{HTML}{15803D}
+\definecolor{purplec}{HTML}{6D28D9}
+
+\tikzset{
+  code/.style={anchor=west, inner sep=0pt, text=codefg,
+               font=\ttfamily\fontsize{15.5}{19}\selectfont},
+  arr/.style={-{Stealth[length=8pt,width=6pt]}, line width=1.4pt},
+  tag/.style={font=\fontsize{12}{16}\selectfont\bfseries, align=center}
+}
+\newcommand{\cd}[1]{\texttt{#1}}
+
+\begin{document}
+\begin{tikzpicture}[show background rectangle, background rectangle/.style={fill=bg}]
+  \def\x{2.4}
+  \def\ind{1.2}
+
+  \node[text=titlec, font=\fontsize{28}{32}\selectfont\bfseries] at (6.3, 9.7)
+    {Complete Program: add Above main};
+
+  % ---------------- boxes (drawn first, under the code) ----------------
+  % definition box
+  \filldraw[fill=greenc!8, draw=greenc!80!black, line width=1.4pt, rounded corners=4pt]
+    (2.2, 3.25) rectangle (8.85, 7.4);
+  % call box in main
+  \filldraw[fill=orangec!12, draw=orangec, line width=1.4pt, rounded corners=4pt]
+    (5.93, 0.55) rectangle (9.06, 1.25);
+
+  % ---------------- code ----------------
+  \node[code] at (\x, 8.2) {\cd{\#include <stdio.h>}};
+  % definition of add
+  \node[code] at (\x, 7.0)  {\cd{int add(int a, int b)}};
+  \node[code] at (\x, 6.15) {\cd{\{}};
+  \node[code] at (\x+\ind, 5.3)  {\cd{int sum = a + b;}};
+  \node[code] at (\x+\ind, 4.45) {\cd{return sum;}};
+  \node[code] at (\x, 3.6)  {\cd{\}}};
+  % main
+  \node[code] at (\x, 2.6) {\cd{int main(void)}};
+  \node[code] at (\x, 1.75) {\cd{\{}};
+  \node[code] at (\x+\ind, 0.9)  {\cd{int r = add(3, 5);}};
+  \node[code] at (\x+\ind, 0.05) {\cd{printf("\%d\textbackslash n", r);}};
+  \node[code] at (\x+\ind, -0.8) {\cd{return 0;}};
+  \node[code] at (\x, -1.65) {\cd{\}}};
+
+  % ---------------- tags ----------------
+  \node[tag, anchor=west, text=greenc] at (9.15, 6.2) {Function definition};
+  \draw[arr, draw=greenc] (9.05, 6.2) -- (8.9, 6.2);
+
+  \node[tag, anchor=east, text=bluec] at (2.05, 2.6) {Function main};
+  \draw[arr, draw=bluec] (2.1, 2.6) -- (2.33, 2.6);
+
+  % ---------------- call route (orange) ----------------
+  \draw[arr, draw=orangec, rounded corners=6pt]
+    (9.06, 0.9) -- (11.7, 0.9) -- (11.7, 4.85) -- (8.9, 4.85);
+  \node[tag, anchor=west, text=orangec] at (11.9, 2.9) {Function call};
+
+  % ---------------- return route (purple) ----------------
+  \draw[arr, draw=purplec, rounded corners=6pt]
+    (2.2, 4.45) -- (0.8, 4.45) -- (0.8, 0.9) -- (3.45, 0.9);
+  \node[tag, anchor=east, text=purplec] at (0.55, 5.4)
+    {Return value\\ \texttt{8}};
+
+  \node[anchor=west, text=purplec, font=\fontsize{12}{16}\selectfont] at (9.45, 1.6)
+    {\texttt{r = 8}};
+
+  % bottom caption
+  \node[anchor=center, text=codefg, font=\fontsize{12}{16}\selectfont] at (6.3, -2.7)
+    {\texttt{add} is defined above \texttt{main}, so no prototype is needed.};
+\end{tikzpicture}
+\end{document}

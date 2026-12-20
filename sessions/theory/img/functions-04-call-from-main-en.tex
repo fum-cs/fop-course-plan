@@ -1,0 +1,91 @@
+\documentclass[tikz,border=18pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Tahoma}
+\setmonofont{Consolas}
+\usetikzlibrary{backgrounds,arrows.meta}
+
+\definecolor{bg}{HTML}{F3F7FF}
+\definecolor{codefg}{HTML}{111827}
+\definecolor{titlec}{HTML}{0F172A}
+\definecolor{bluec}{HTML}{1D4ED8}
+\definecolor{orangec}{HTML}{C2410C}
+\definecolor{greenc}{HTML}{15803D}
+\definecolor{purplec}{HTML}{6D28D9}
+\definecolor{cyanc}{HTML}{0E7490}
+
+\tikzset{
+  code/.style={anchor=west, inner sep=0pt, text=codefg,
+               font=\ttfamily\fontsize{15.5}{19}\selectfont},
+  arr/.style={-{Stealth[length=8pt,width=6pt]}, line width=1.4pt},
+  tag/.style={font=\fontsize{12}{16}\selectfont\bfseries, align=center}
+}
+\newcommand{\cd}[1]{\texttt{#1}}
+
+\begin{document}
+\begin{tikzpicture}[show background rectangle, background rectangle/.style={fill=bg}]
+  \def\x{2.4}
+  \def\ind{1.2}
+
+  \node[text=titlec, font=\fontsize{28}{32}\selectfont\bfseries] at (6.8, 9.25)
+    {Calling add from main};
+
+  % ---------------- boxes (drawn first, under the code) ----------------
+  % prototype box
+  \filldraw[fill=cyanc!8, draw=cyanc, line width=1.2pt, rounded corners=4pt]
+    (2.2, 6.85) rectangle (9.1, 7.55);
+  % main call box
+  \filldraw[fill=orangec!12, draw=orangec, line width=1.4pt, rounded corners=4pt]
+    (5.93, 3.72) rectangle (9.06, 4.42);
+  % definition box
+  \filldraw[fill=greenc!8, draw=greenc!80!black, line width=1.4pt, rounded corners=4pt]
+    (2.2, -3.65) rectangle (8.85, 0.5);
+
+  % ---------------- code ----------------
+  % prototype
+  \node[code] at (\x, 7.2) {\cd{int add(int a, int b);}};
+  % main
+  \node[code] at (\x, 5.75) {\cd{int main(void)}};
+  \node[code] at (\x, 4.9)  {\cd{\{}};
+  \node[code] at (\x+\ind, 4.07) {\cd{int r = add(3, 5);}};
+  \node[code] at (\x+\ind, 3.2)  {\cd{printf("\%d\textbackslash n", r);}};
+  \node[code] at (\x+\ind, 2.35) {\cd{return 0;}};
+  \node[code] at (\x, 1.5)  {\cd{\}}};
+  % definition
+  \node[code] at (\x, 0.1)   {\cd{int add(int a, int b)}};
+  \node[code] at (\x, -0.75) {\cd{\{}};
+  \node[code] at (\x+\ind, -1.6)  {\cd{int sum = a + b;}};
+  \node[code] at (\x+\ind, -2.45) {\cd{return sum;}};
+  \node[code] at (\x, -3.3)  {\cd{\}}};
+
+  % ---------------- tags ----------------
+  \node[tag, anchor=west, text=cyanc] at (9.45, 7.2) {Prototype};
+  \draw[arr, draw=cyanc] (9.4, 7.2) -- (9.2, 7.2);
+
+  \node[tag, anchor=east, text=bluec] at (2.05, 5.75) {Function main};
+  \draw[arr, draw=bluec] (2.1, 5.75) -- (2.33, 5.75);
+
+  \node[tag, anchor=west, text=greenc] at (9.15, -0.5) {Definition};
+  \draw[arr, draw=greenc] (9.05, -0.5) -- (8.9, -0.5);
+
+  % ---------------- call route (orange) ----------------
+  \draw[arr, draw=orangec, rounded corners=6pt]
+    (9.06, 4.07) -- (12.6, 4.07) -- (12.6, -2.0) -- (8.9, -2.0);
+  \node[tag, anchor=west, text=orangec] at (12.8, 1.2) {Function call};
+
+  % ---------------- return route (purple) ----------------
+  \draw[arr, draw=purplec, rounded corners=6pt]
+    (2.2, -2.45) -- (0.75, -2.45) -- (0.75, 4.07) -- (3.45, 4.07);
+  \node[tag, anchor=east, text=purplec] at (0.5, 1.6)
+    {Return value\\ \texttt{8}};
+  \node[anchor=west, text=purplec, font=\fontsize{12}{16}\selectfont] at (9.45, 3.45)
+    {\texttt{r = 8}};
+
+  % parameter note above definition box
+  \node[anchor=west, text=codefg, font=\fontsize{12}{16}\selectfont] at (2.2, 0.82)
+    {Parameters: \texttt{a = 3 , b = 5}};
+
+  % bottom caption
+  \node[anchor=center, text=codefg, font=\fontsize{12}{16}\selectfont] at (6.4, -4.45)
+    {The arguments \texttt{3} and \texttt{5} are copied into the parameters \texttt{a} and \texttt{b}; the function returns \texttt{8}.};
+\end{tikzpicture}
+\end{document}
